@@ -1,0 +1,32 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F876A ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v2.50\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v2.50\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v2.50\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"14 C:\Users\HP\OneDrive\Desktop\QIS\MPLAB-PIC\pin_blink.X\pin_blink.c
+[v _main main `(v  1 e 1 0 ]
+"2423 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC16Fxxx_DFP/1.4.149/xc8\pic\include\proc\pic16f876a.h
+[v _RA2 RA2 `VEb  1 e 0 @42 ]
+"2447
+[v _RB4 RB4 `VEb  1 e 0 @52 ]
+"2480
+[v _RC5 RC5 `VEb  1 e 0 @61 ]
+"2651
+[v _TRISA2 TRISA2 `VEb  1 e 0 @1066 ]
+"2675
+[v _TRISB4 TRISB4 `VEb  1 e 0 @1076 ]
+"2702
+[v _TRISC5 TRISC5 `VEb  1 e 0 @1085 ]
+"14 C:\Users\HP\OneDrive\Desktop\QIS\MPLAB-PIC\pin_blink.X\pin_blink.c
+[v _main main `(v  1 e 1 0 ]
+{
+"38
+} 0

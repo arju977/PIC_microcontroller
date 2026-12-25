@@ -1,0 +1,427 @@
+
+
+Microchip MPLAB XC8 Assembler V2.10 build 88905656 
+                                                                                               Thu Dec 03 17:38:28 2026
+
+Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1 
+     1                           	processor	16F876A
+     2                           	opt	pw 120
+     3                           	opt	flic
+     4                           	psect	cinit,global,class=CODE,merge=1,delta=2
+     5                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1
+     6                           	psect	maintext,global,class=CODE,split=1,delta=2
+     7                           	dabs	1,0x7E,2
+     8  0000                     
+     9                           ; Version 2.10
+    10                           ; Generated 31/07/2019 GMT
+    11                           ; 
+    12                           ; Copyright © 2019, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    13                           ; All rights reserved.
+    14                           ; 
+    15                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    16                           ; 
+    17                           ; Redistribution and use in source and binary forms, with or without modification, are
+    18                           ; permitted provided that the following conditions are met:
+    19                           ; 
+    20                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    21                           ;        conditions and the following disclaimer.
+    22                           ; 
+    23                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    24                           ;        of conditions and the following disclaimer in the documentation and/or other
+    25                           ;        materials provided with the distribution.
+    26                           ; 
+    27                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    28                           ;        software without specific prior written permission.
+    29                           ; 
+    30                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    31                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    32                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    33                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    34                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    35                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    36                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    37                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    38                           ; 
+    39                           ; 
+    40                           ; Code-generator required, PIC16F876A Definitions
+    41                           ; 
+    42                           ; SFR Addresses
+    43  0000                     	;# 
+    44  0001                     	;# 
+    45  0002                     	;# 
+    46  0003                     	;# 
+    47  0004                     	;# 
+    48  0005                     	;# 
+    49  0006                     	;# 
+    50  0007                     	;# 
+    51  000A                     	;# 
+    52  000B                     	;# 
+    53  000C                     	;# 
+    54  000D                     	;# 
+    55  000E                     	;# 
+    56  000E                     	;# 
+    57  000F                     	;# 
+    58  0010                     	;# 
+    59  0011                     	;# 
+    60  0012                     	;# 
+    61  0013                     	;# 
+    62  0014                     	;# 
+    63  0015                     	;# 
+    64  0015                     	;# 
+    65  0016                     	;# 
+    66  0017                     	;# 
+    67  0018                     	;# 
+    68  0019                     	;# 
+    69  001A                     	;# 
+    70  001B                     	;# 
+    71  001B                     	;# 
+    72  001C                     	;# 
+    73  001D                     	;# 
+    74  001E                     	;# 
+    75  001F                     	;# 
+    76  0081                     	;# 
+    77  0085                     	;# 
+    78  0086                     	;# 
+    79  0087                     	;# 
+    80  008C                     	;# 
+    81  008D                     	;# 
+    82  008E                     	;# 
+    83  0091                     	;# 
+    84  0092                     	;# 
+    85  0093                     	;# 
+    86  0094                     	;# 
+    87  0098                     	;# 
+    88  0099                     	;# 
+    89  009C                     	;# 
+    90  009D                     	;# 
+    91  009E                     	;# 
+    92  009F                     	;# 
+    93  010C                     	;# 
+    94  010D                     	;# 
+    95  010E                     	;# 
+    96  010F                     	;# 
+    97  018C                     	;# 
+    98  018D                     	;# 
+    99  0000                     	;# 
+   100  0001                     	;# 
+   101  0002                     	;# 
+   102  0003                     	;# 
+   103  0004                     	;# 
+   104  0005                     	;# 
+   105  0006                     	;# 
+   106  0007                     	;# 
+   107  000A                     	;# 
+   108  000B                     	;# 
+   109  000C                     	;# 
+   110  000D                     	;# 
+   111  000E                     	;# 
+   112  000E                     	;# 
+   113  000F                     	;# 
+   114  0010                     	;# 
+   115  0011                     	;# 
+   116  0012                     	;# 
+   117  0013                     	;# 
+   118  0014                     	;# 
+   119  0015                     	;# 
+   120  0015                     	;# 
+   121  0016                     	;# 
+   122  0017                     	;# 
+   123  0018                     	;# 
+   124  0019                     	;# 
+   125  001A                     	;# 
+   126  001B                     	;# 
+   127  001B                     	;# 
+   128  001C                     	;# 
+   129  001D                     	;# 
+   130  001E                     	;# 
+   131  001F                     	;# 
+   132  0081                     	;# 
+   133  0085                     	;# 
+   134  0086                     	;# 
+   135  0087                     	;# 
+   136  008C                     	;# 
+   137  008D                     	;# 
+   138  008E                     	;# 
+   139  0091                     	;# 
+   140  0092                     	;# 
+   141  0093                     	;# 
+   142  0094                     	;# 
+   143  0098                     	;# 
+   144  0099                     	;# 
+   145  009C                     	;# 
+   146  009D                     	;# 
+   147  009E                     	;# 
+   148  009F                     	;# 
+   149  010C                     	;# 
+   150  010D                     	;# 
+   151  010E                     	;# 
+   152  010F                     	;# 
+   153  018C                     	;# 
+   154  018D                     	;# 
+   155  0007                     _PORTC	set	7
+   156  0006                     _PORTB	set	6
+   157  0005                     _PORTA	set	5
+   158  0087                     _TRISC	set	135
+   159  0086                     _TRISB	set	134
+   160  0085                     _TRISA	set	133
+   161                           
+   162                           ; #config settings
+   163  0000                     
+   164                           	psect	cinit
+   165  07FC                     start_initialization:	
+   166  07FC                     __initialization:	
+   167  07FC                     end_of_initialization:	
+   168                           ;End of C runtime variable initialization code
+   169                           
+   170  07FC                     __end_of__initialization:	
+   171  07FC  0183               	clrf	3
+   172  07FD  120A  118A  2FC7   	ljmp	_main	;jump to C main() function
+   173                           
+   174                           	psect	cstackCOMMON
+   175  0070                     __pcstackCOMMON:	
+   176  0070                     ?_main:	
+   177  0070                     ??_main:	
+   178                           ; 1 bytes @ 0x0
+   179                           
+   180                           
+   181                           ; 1 bytes @ 0x0
+   182  0070                     	ds	3
+   183                           
+   184                           	psect	maintext
+   185  07C7                     __pmaintext:	
+   186 ;;
+   187 ;;Main: autosize = 0, tempsize = 3, incstack = 0, save=0
+   188 ;;
+   189 ;; *************** function _main *****************
+   190 ;; Defined at:
+   191 ;;		line 16 in file "blink.c"
+   192 ;; Parameters:    Size  Location     Type
+   193 ;;		None
+   194 ;; Auto vars:     Size  Location     Type
+   195 ;;		None
+   196 ;; Return value:  Size  Location     Type
+   197 ;;                  1    wreg      void 
+   198 ;; Registers used:
+   199 ;;		wreg, status,2
+   200 ;; Tracked objects:
+   201 ;;		On entry : B00/0
+   202 ;;		On exit  : 0/0
+   203 ;;		Unchanged: 0/0
+   204 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   205 ;;      Params:         0       0       0       0       0
+   206 ;;      Locals:         0       0       0       0       0
+   207 ;;      Temps:          3       0       0       0       0
+   208 ;;      Totals:         3       0       0       0       0
+   209 ;;Total ram usage:        3 bytes
+   210 ;; This function calls:
+   211 ;;		Nothing
+   212 ;; This function is called by:
+   213 ;;		Startup code after reset
+   214 ;; This function uses a non-reentrant model
+   215 ;;
+   216                           
+   217                           
+   218                           ;psect for function _main
+   219  07C7                     _main:	
+   220  07C7                     l614:	
+   221                           ;incstack = 0
+   222                           ; Regs used in _main: [wreg+status,2]
+   223                           
+   224                           
+   225                           ;blink.c: 18:     TRISA = 0X00;
+   226  07C7  1683               	bsf	3,5	;RP0=1, select bank1
+   227  07C8  1303               	bcf	3,6	;RP1=0, select bank1
+   228  07C9  0185               	clrf	5	;volatile
+   229                           
+   230                           ;blink.c: 19:     TRISB = 0X00;
+   231  07CA  0186               	clrf	6	;volatile
+   232                           
+   233                           ;blink.c: 20:     TRISC = 0X00;
+   234  07CB  0187               	clrf	7	;volatile
+   235                           
+   236                           ;blink.c: 21:     PORTA = 0X00;
+   237  07CC  1283               	bcf	3,5	;RP0=0, select bank0
+   238  07CD  1303               	bcf	3,6	;RP1=0, select bank0
+   239  07CE  0185               	clrf	5	;volatile
+   240                           
+   241                           ;blink.c: 22:     PORTB = 0X00;
+   242  07CF  0186               	clrf	6	;volatile
+   243                           
+   244                           ;blink.c: 23:     PORTC = 0X00;
+   245  07D0  0187               	clrf	7	;volatile
+   246  07D1                     l616:	
+   247                           
+   248                           ;blink.c: 25:     {;blink.c: 26:         PORTA = 0XFF;
+   249  07D1  30FF               	movlw	255
+   250  07D2  1283               	bcf	3,5	;RP0=0, select bank0
+   251  07D3  1303               	bcf	3,6	;RP1=0, select bank0
+   252  07D4  0085               	movwf	5	;volatile
+   253  07D5                     l618:	
+   254                           
+   255                           ;blink.c: 27:         PORTB = 0XFF;
+   256  07D5  30FF               	movlw	255
+   257  07D6  0086               	movwf	6	;volatile
+   258  07D7                     l620:	
+   259                           
+   260                           ;blink.c: 28:         PORTC = 0XFF;
+   261  07D7  30FF               	movlw	255
+   262  07D8  0087               	movwf	7	;volatile
+   263  07D9                     l622:	
+   264                           
+   265                           ;blink.c: 29:         _delay((unsigned long)((1000)*(4000000/4000.0)));
+   266  07D9  3006               	movlw	6
+   267  07DA  00F2               	movwf	??_main+2
+   268  07DB  3013               	movlw	19
+   269  07DC  00F1               	movwf	??_main+1
+   270  07DD  30AD               	movlw	173
+   271  07DE  00F0               	movwf	??_main
+   272  07DF                     u17:	
+   273  07DF  0BF0               	decfsz	??_main,f
+   274  07E0  2FDF               	goto	u17
+   275  07E1  0BF1               	decfsz	??_main+1,f
+   276  07E2  2FDF               	goto	u17
+   277  07E3  0BF2               	decfsz	??_main+2,f
+   278  07E4  2FDF               	goto	u17
+   279  07E5  2FE6               	nop2
+   280                           
+   281                           ;blink.c: 30:         PORTA = 0X00;
+   282  07E6  1283               	bcf	3,5	;RP0=0, select bank0
+   283  07E7  1303               	bcf	3,6	;RP1=0, select bank0
+   284  07E8  0185               	clrf	5	;volatile
+   285                           
+   286                           ;blink.c: 31:         PORTB = 0X00;
+   287  07E9  0186               	clrf	6	;volatile
+   288                           
+   289                           ;blink.c: 32:         PORTC = 0X00;
+   290  07EA  0187               	clrf	7	;volatile
+   291  07EB                     l624:	
+   292                           
+   293                           ;blink.c: 33:         _delay((unsigned long)((1000)*(4000000/4000.0)));
+   294  07EB  3006               	movlw	6
+   295  07EC  00F2               	movwf	??_main+2
+   296  07ED  3013               	movlw	19
+   297  07EE  00F1               	movwf	??_main+1
+   298  07EF  30AD               	movlw	173
+   299  07F0  00F0               	movwf	??_main
+   300  07F1                     u27:	
+   301  07F1  0BF0               	decfsz	??_main,f
+   302  07F2  2FF1               	goto	u27
+   303  07F3  0BF1               	decfsz	??_main+1,f
+   304  07F4  2FF1               	goto	u27
+   305  07F5  0BF2               	decfsz	??_main+2,f
+   306  07F6  2FF1               	goto	u27
+   307  07F7  2FF8               	nop2
+   308  07F8  2FD1               	goto	l616
+   309  07F9  120A  118A  2800   	ljmp	start
+   310  07FC                     __end_of_main:	
+   311  007E                     btemp	set	126	;btemp
+   312  007E                     wtemp0	set	126
+
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        0
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      3       3
+    BANK0            80      0       0
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMMON
+
+    None.
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 3     3      0       0
+                                              0 COMMON     3     3      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 0
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+
+ Address spaces:
+Name               Size   Autos  Total    Cost      Usage
+BITCOMMON            E      0       0       0        0.0%
+EEDATA             100      0       0       0        0.0%
+NULL                 0      0       0       0        0.0%
+CODE                 0      0       0       0        0.0%
+COMMON               E      3       3       1       21.4%
+BITSFR0              0      0       0       1        0.0%
+SFR0                 0      0       0       1        0.0%
+BITSFR1              0      0       0       2        0.0%
+SFR1                 0      0       0       2        0.0%
+STACK                0      0       0       2        0.0%
+ABS                  0      0       0       3        0.0%
+BITBANK0            50      0       0       4        0.0%
+BITSFR3              0      0       0       4        0.0%
+SFR3                 0      0       0       4        0.0%
+BANK0               50      0       0       5        0.0%
+BITSFR2              0      0       0       5        0.0%
+SFR2                 0      0       0       5        0.0%
+BITBANK1            50      0       0       6        0.0%
+BANK1               50      0       0       7        0.0%
+BITBANK3            60      0       0       8        0.0%
+BANK3               60      0       0       9        0.0%
+BITBANK2            60      0       0      10        0.0%
+BANK2               60      0       0      11        0.0%
+DATA                 0      0       0      12        0.0%
+
+
+Microchip Technology PIC Macro Assembler V2.10 build 88905656 
+Symbol Table                                                                                   Thu Dec 03 17:38:28 2026
+
+            __CFG_CP$OFF 0000                       u17 07DF                       u27 07F1  
+                    l620 07D7                      l622 07D9                      l614 07C7  
+                    l624 07EB                      l616 07D1                      l618 07D5  
+           __CFG_CPD$OFF 0000             __CFG_FOSC$XT 0000             __CFG_LVP$OFF 0000  
+           __CFG_WRT$OFF 0000                     _main 07C7                     btemp 007E  
+                   start 0000                    ?_main 0070            __CFG_WDTE$OFF 0000  
+                  _PORTA 0005                    _PORTB 0006                    _PORTC 0007  
+                  _TRISA 0085                    _TRISB 0086                    _TRISC 0087  
+         __CFG_BOREN$OFF 0000                    status 0003                    wtemp0 007E  
+        __initialization 07FC             __end_of_main 07FC                   ??_main 0070  
+         __CFG_PWRTE$OFF 0000  __end_of__initialization 07FC           __pcstackCOMMON 0070  
+             __pmaintext 07C7     end_of_initialization 07FC      start_initialization 07FC  
+              ___latbits 0002            __size_of_main 0035  

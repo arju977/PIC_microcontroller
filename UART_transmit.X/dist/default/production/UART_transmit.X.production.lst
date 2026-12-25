@@ -1,0 +1,620 @@
+
+
+Microchip MPLAB XC8 Assembler V2.10 build 88905656 
+                                                                                               Wed Dec 16 17:33:52 2026
+
+Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1 
+     1                           	processor	16F876A
+     2                           	opt	pw 120
+     3                           	opt	flic
+     4                           	psect	idataBANK0,global,class=CODE,delta=2
+     5                           	psect	cinit,global,class=CODE,merge=1,delta=2
+     6                           	psect	dataBANK0,global,class=BANK0,space=1,delta=1
+     7                           	psect	inittext,global,class=CODE,delta=2
+     8                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1
+     9                           	psect	cstackBANK0,global,class=BANK0,space=1,delta=1
+    10                           	psect	maintext,global,class=CODE,split=1,delta=2
+    11                           	psect	text1,local,class=CODE,merge=1,delta=2
+    12                           	dabs	1,0x7E,2
+    13  0000                     
+    14                           ; Version 2.10
+    15                           ; Generated 31/07/2019 GMT
+    16                           ; 
+    17                           ; Copyright © 2019, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    18                           ; All rights reserved.
+    19                           ; 
+    20                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    21                           ; 
+    22                           ; Redistribution and use in source and binary forms, with or without modification, are
+    23                           ; permitted provided that the following conditions are met:
+    24                           ; 
+    25                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    26                           ;        conditions and the following disclaimer.
+    27                           ; 
+    28                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    29                           ;        of conditions and the following disclaimer in the documentation and/or other
+    30                           ;        materials provided with the distribution.
+    31                           ; 
+    32                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    33                           ;        software without specific prior written permission.
+    34                           ; 
+    35                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    36                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    37                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    38                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    39                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    40                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    41                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    42                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    43                           ; 
+    44                           ; 
+    45                           ; Code-generator required, PIC16F876A Definitions
+    46                           ; 
+    47                           ; SFR Addresses
+    48  0000                     	;# 
+    49  0001                     	;# 
+    50  0002                     	;# 
+    51  0003                     	;# 
+    52  0004                     	;# 
+    53  0005                     	;# 
+    54  0006                     	;# 
+    55  0007                     	;# 
+    56  000A                     	;# 
+    57  000B                     	;# 
+    58  000C                     	;# 
+    59  000D                     	;# 
+    60  000E                     	;# 
+    61  000E                     	;# 
+    62  000F                     	;# 
+    63  0010                     	;# 
+    64  0011                     	;# 
+    65  0012                     	;# 
+    66  0013                     	;# 
+    67  0014                     	;# 
+    68  0015                     	;# 
+    69  0015                     	;# 
+    70  0016                     	;# 
+    71  0017                     	;# 
+    72  0018                     	;# 
+    73  0019                     	;# 
+    74  001A                     	;# 
+    75  001B                     	;# 
+    76  001B                     	;# 
+    77  001C                     	;# 
+    78  001D                     	;# 
+    79  001E                     	;# 
+    80  001F                     	;# 
+    81  0081                     	;# 
+    82  0085                     	;# 
+    83  0086                     	;# 
+    84  0087                     	;# 
+    85  008C                     	;# 
+    86  008D                     	;# 
+    87  008E                     	;# 
+    88  0091                     	;# 
+    89  0092                     	;# 
+    90  0093                     	;# 
+    91  0094                     	;# 
+    92  0098                     	;# 
+    93  0099                     	;# 
+    94  009C                     	;# 
+    95  009D                     	;# 
+    96  009E                     	;# 
+    97  009F                     	;# 
+    98  010C                     	;# 
+    99  010D                     	;# 
+   100  010E                     	;# 
+   101  010F                     	;# 
+   102  018C                     	;# 
+   103  018D                     	;# 
+   104  0000                     	;# 
+   105  0001                     	;# 
+   106  0002                     	;# 
+   107  0003                     	;# 
+   108  0004                     	;# 
+   109  0005                     	;# 
+   110  0006                     	;# 
+   111  0007                     	;# 
+   112  000A                     	;# 
+   113  000B                     	;# 
+   114  000C                     	;# 
+   115  000D                     	;# 
+   116  000E                     	;# 
+   117  000E                     	;# 
+   118  000F                     	;# 
+   119  0010                     	;# 
+   120  0011                     	;# 
+   121  0012                     	;# 
+   122  0013                     	;# 
+   123  0014                     	;# 
+   124  0015                     	;# 
+   125  0015                     	;# 
+   126  0016                     	;# 
+   127  0017                     	;# 
+   128  0018                     	;# 
+   129  0019                     	;# 
+   130  001A                     	;# 
+   131  001B                     	;# 
+   132  001B                     	;# 
+   133  001C                     	;# 
+   134  001D                     	;# 
+   135  001E                     	;# 
+   136  001F                     	;# 
+   137  0081                     	;# 
+   138  0085                     	;# 
+   139  0086                     	;# 
+   140  0087                     	;# 
+   141  008C                     	;# 
+   142  008D                     	;# 
+   143  008E                     	;# 
+   144  0091                     	;# 
+   145  0092                     	;# 
+   146  0093                     	;# 
+   147  0094                     	;# 
+   148  0098                     	;# 
+   149  0099                     	;# 
+   150  009C                     	;# 
+   151  009D                     	;# 
+   152  009E                     	;# 
+   153  009F                     	;# 
+   154  010C                     	;# 
+   155  010D                     	;# 
+   156  010E                     	;# 
+   157  010F                     	;# 
+   158  018C                     	;# 
+   159  018D                     	;# 
+   160                           
+   161                           	psect	idataBANK0
+   162  077D                     __pidataBANK0:	
+   163                           
+   164                           ;initializer for main@F773
+   165  077D  3448               	retlw	72
+   166  077E  3465               	retlw	101
+   167  077F  346C               	retlw	108
+   168  0780  346C               	retlw	108
+   169  0781  346F               	retlw	111
+   170  0782  3420               	retlw	32
+   171  0783  3441               	retlw	65
+   172  0784  3472               	retlw	114
+   173  0785  346A               	retlw	106
+   174  0786  3475               	retlw	117
+   175  0787  346E               	retlw	110
+   176  0788  3420               	retlw	32
+   177  0789  3400               	retlw	0
+   178  078A  3400               	retlw	0
+   179  078B  3400               	retlw	0
+   180  078C  3400               	retlw	0
+   181  078D  3400               	retlw	0
+   182  078E  3400               	retlw	0
+   183  078F  3400               	retlw	0
+   184  0790  3400               	retlw	0
+   185  0018                     _RCSTA	set	24
+   186  0019                     _TXREG	set	25
+   187  0099                     _SPBRG	set	153
+   188  0098                     _TXSTA	set	152
+   189  04C1                     _TRMT	set	1217
+   190                           
+   191                           ; #config settings
+   192  0000                     
+   193                           	psect	cinit
+   194  07EE                     start_initialization:	
+   195  07EE                     __initialization:	
+   196                           
+   197                           ; Initialize objects allocated to BANK0
+   198  07EE  1383               	bcf	3,7	;select IRP bank0
+   199  07EF  3034               	movlw	low (__pdataBANK0+20)
+   200  07F0  00FD               	movwf	btemp+-1
+   201  07F1  3007               	movlw	high __pidataBANK0
+   202  07F2  00FE               	movwf	btemp
+   203  07F3  307D               	movlw	low __pidataBANK0
+   204  07F4  00FF               	movwf	btemp+1
+   205  07F5  3020               	movlw	low __pdataBANK0
+   206  07F6  0084               	movwf	4
+   207  07F7  120A  118A  276E  120A  118A  	fcall	init_ram0
+   208  07FC                     end_of_initialization:	
+   209                           ;End of C runtime variable initialization code
+   210                           
+   211  07FC                     __end_of__initialization:	
+   212  07FC  0183               	clrf	3
+   213  07FD  120A  118A  2FB6   	ljmp	_main	;jump to C main() function
+   214                           
+   215                           	psect	dataBANK0
+   216  0020                     __pdataBANK0:	
+   217  0020                     main@F773:	
+   218  0020                     	ds	20
+   219                           
+   220                           	psect	inittext
+   221  076A                     init_fetch0:	
+   222                           ;	Called with low address in FSR and high address in W
+   223                           
+   224  076A  087E               	movf	btemp,w
+   225  076B  008A               	movwf	10
+   226  076C  087F               	movf	btemp+1,w
+   227  076D  0082               	movwf	2
+   228  076E                     init_ram0:	
+   229                           ;Called with:
+   230                           ;	high address of idata address in btemp 
+   231                           ;	low address of idata address in btemp+1 
+   232                           ;	low address of data in FSR
+   233                           ;	high address + 1 of data in btemp-1
+   234                           
+   235  076E  120A  118A  276A  120A  118A  	fcall	init_fetch0
+   236  0773  0080               	movwf	0
+   237  0774  0A84               	incf	4,f
+   238  0775  0804               	movf	4,w
+   239  0776  067D               	xorwf	btemp+-1,w
+   240  0777  1903               	btfsc	3,2
+   241  0778  3400               	retlw	0
+   242  0779  0AFF               	incf	btemp+1,f
+   243  077A  1903               	btfsc	3,2
+   244  077B  0AFE               	incf	btemp,f
+   245  077C  2F6E               	goto	init_ram0
+   246                           
+   247                           	psect	cstackCOMMON
+   248  0070                     __pcstackCOMMON:	
+   249  0070                     ?_uart_tx:	
+   250  0070                     ??_uart_tx:	
+   251                           ; 1 bytes @ 0x0
+   252                           
+   253  0070                     ?_main:	
+   254                           ; 1 bytes @ 0x0
+   255                           
+   256                           
+   257                           ; 1 bytes @ 0x0
+   258  0070                     	ds	1
+   259  0071                     uart_tx@i:	
+   260                           
+   261                           ; 2 bytes @ 0x1
+   262  0071                     	ds	2
+   263  0073                     uart_tx@str:	
+   264                           
+   265                           ; 1 bytes @ 0x3
+   266  0073                     	ds	1
+   267  0074                     ??_main:	
+   268                           
+   269                           ; 1 bytes @ 0x4
+   270  0074                     	ds	4
+   271                           
+   272                           	psect	cstackBANK0
+   273  0034                     __pcstackBANK0:	
+   274  0034                     main@str:	
+   275                           
+   276                           ; 20 bytes @ 0x0
+   277  0034                     	ds	20
+   278                           
+   279                           	psect	maintext
+   280  07B6                     __pmaintext:	
+   281 ;;
+   282 ;;Main: autosize = 0, tempsize = 4, incstack = 0, save=0
+   283 ;;
+   284 ;; *************** function _main *****************
+   285 ;; Defined at:
+   286 ;;		line 99 in file "UART_transmit.c"
+   287 ;; Parameters:    Size  Location     Type
+   288 ;;		None
+   289 ;; Auto vars:     Size  Location     Type
+   290 ;;  str            20    0[BANK0 ] unsigned char [20]
+   291 ;; Return value:  Size  Location     Type
+   292 ;;                  1    wreg      void 
+   293 ;; Registers used:
+   294 ;;		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+   295 ;; Tracked objects:
+   296 ;;		On entry : B00/0
+   297 ;;		On exit  : 0/0
+   298 ;;		Unchanged: 0/0
+   299 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   300 ;;      Params:         0       0       0       0       0
+   301 ;;      Locals:         0      20       0       0       0
+   302 ;;      Temps:          4       0       0       0       0
+   303 ;;      Totals:         4      20       0       0       0
+   304 ;;Total ram usage:       24 bytes
+   305 ;; Hardware stack levels required when called:    1
+   306 ;; This function calls:
+   307 ;;		_uart_tx
+   308 ;; This function is called by:
+   309 ;;		Startup code after reset
+   310 ;; This function uses a non-reentrant model
+   311 ;;
+   312                           
+   313                           
+   314                           ;psect for function _main
+   315  07B6                     _main:	
+   316  07B6                     l631:	
+   317                           ;incstack = 0
+   318                           ; Regs used in _main: [wreg-fsr0h+status,2+status,0+pclath+cstack]
+   319                           
+   320                           
+   321                           ;UART_transmit.c: 101:     TXSTA = 0X24;
+   322  07B6  3024               	movlw	36
+   323  07B7  1683               	bsf	3,5	;RP0=1, select bank1
+   324  07B8  1303               	bcf	3,6	;RP1=0, select bank1
+   325  07B9  0098               	movwf	24	;volatile
+   326                           
+   327                           ;UART_transmit.c: 102:     RCSTA = 0X90;
+   328  07BA  3090               	movlw	144
+   329  07BB  1283               	bcf	3,5	;RP0=0, select bank0
+   330  07BC  1303               	bcf	3,6	;RP1=0, select bank0
+   331  07BD  0098               	movwf	24	;volatile
+   332                           
+   333                           ;UART_transmit.c: 103:     SPBRG = 25;
+   334  07BE  3019               	movlw	25
+   335  07BF  1683               	bsf	3,5	;RP0=1, select bank1
+   336  07C0  1303               	bcf	3,6	;RP1=0, select bank1
+   337  07C1  0099               	movwf	25	;volatile
+   338  07C2                     l633:	
+   339                           
+   340                           ;UART_transmit.c: 105:     char str[20] = "Hello Arjun ";
+   341  07C2  3034               	movlw	main@str& (0+255)
+   342  07C3  0084               	movwf	4
+   343  07C4  3020               	movlw	low main@F773
+   344  07C5  00F4               	movwf	??_main
+   345  07C6  0804               	movf	4,w
+   346  07C7  00F5               	movwf	??_main+1
+   347  07C8  3014               	movlw	20
+   348  07C9  00F6               	movwf	??_main+2
+   349  07CA                     u30:	
+   350  07CA  0874               	movf	??_main,w
+   351  07CB  0084               	movwf	4
+   352  07CC  1383               	bcf	3,7	;select IRP bank0
+   353  07CD  0800               	movf	0,w
+   354  07CE  00F7               	movwf	??_main+3
+   355  07CF  0AF4               	incf	??_main,f
+   356  07D0  0875               	movf	??_main+1,w
+   357  07D1  0084               	movwf	4
+   358  07D2  0877               	movf	??_main+3,w
+   359  07D3  0080               	movwf	0
+   360  07D4  0AF5               	incf	??_main+1,f
+   361  07D5  0BF6               	decfsz	??_main+2,f
+   362  07D6  2FCA               	goto	u30
+   363  07D7                     l635:	
+   364                           
+   365                           ;UART_transmit.c: 107:         uart_tx(str);
+   366  07D7  3034               	movlw	(low (main@str| 0))& (0+255)
+   367  07D8  120A  118A  2791  120A  118A  	fcall	_uart_tx
+   368  07DD                     l637:	
+   369                           
+   370                           ;UART_transmit.c: 108:         _delay((unsigned long)((1000)*(4000000/4000.0)));
+   371  07DD  3006               	movlw	6
+   372  07DE  00F6               	movwf	??_main+2
+   373  07DF  3013               	movlw	19
+   374  07E0  00F5               	movwf	??_main+1
+   375  07E1  30AD               	movlw	173
+   376  07E2  00F4               	movwf	??_main
+   377  07E3                     u47:	
+   378  07E3  0BF4               	decfsz	??_main,f
+   379  07E4  2FE3               	goto	u47
+   380  07E5  0BF5               	decfsz	??_main+1,f
+   381  07E6  2FE3               	goto	u47
+   382  07E7  0BF6               	decfsz	??_main+2,f
+   383  07E8  2FE3               	goto	u47
+   384  07E9  2FEA               	nop2
+   385  07EA  2FD7               	goto	l635
+   386  07EB  120A  118A  2800   	ljmp	start
+   387  07EE                     __end_of_main:	
+   388                           
+   389                           	psect	text1
+   390  0791                     __ptext1:	
+   391 ;; *************** function _uart_tx *****************
+   392 ;; Defined at:
+   393 ;;		line 90 in file "UART_transmit.c"
+   394 ;; Parameters:    Size  Location     Type
+   395 ;;  str             1    wreg     PTR unsigned char 
+   396 ;;		 -> main@str(20), 
+   397 ;; Auto vars:     Size  Location     Type
+   398 ;;  str             1    3[COMMON] PTR unsigned char 
+   399 ;;		 -> main@str(20), 
+   400 ;;  i               2    1[COMMON] int 
+   401 ;; Return value:  Size  Location     Type
+   402 ;;                  1    wreg      void 
+   403 ;; Registers used:
+   404 ;;		wreg, fsr0l, fsr0h, status,2, status,0
+   405 ;; Tracked objects:
+   406 ;;		On entry : 0/0
+   407 ;;		On exit  : 0/0
+   408 ;;		Unchanged: 0/0
+   409 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   410 ;;      Params:         0       0       0       0       0
+   411 ;;      Locals:         3       0       0       0       0
+   412 ;;      Temps:          1       0       0       0       0
+   413 ;;      Totals:         4       0       0       0       0
+   414 ;;Total ram usage:        4 bytes
+   415 ;; Hardware stack levels used:    1
+   416 ;; This function calls:
+   417 ;;		Nothing
+   418 ;; This function is called by:
+   419 ;;		_main
+   420 ;; This function uses a non-reentrant model
+   421 ;;
+   422                           
+   423                           
+   424                           ;psect for function _uart_tx
+   425  0791                     _uart_tx:	
+   426                           
+   427                           ;incstack = 0
+   428                           ; Regs used in _uart_tx: [wreg-fsr0h+status,2+status,0]
+   429                           ;uart_tx@str stored from wreg
+   430  0791  00F3               	movwf	uart_tx@str
+   431  0792                     l623:	
+   432                           
+   433                           ;UART_transmit.c: 90: void uart_tx(char str[20]);UART_transmit.c: 91: {;UART_transmit.c:
+      +                           92:     for(int i=0; str[i]!='\0'; i++)
+   434  0792  01F1               	clrf	uart_tx@i
+   435  0793  01F2               	clrf	uart_tx@i+1
+   436  0794  2FAA               	goto	l629
+   437  0795                     l625:	
+   438                           
+   439                           ;UART_transmit.c: 93:     {;UART_transmit.c: 94:         TXREG = str[i];
+   440  0795  0871               	movf	uart_tx@i,w
+   441  0796  0773               	addwf	uart_tx@str,w
+   442  0797  00F0               	movwf	??_uart_tx
+   443  0798  0870               	movf	??_uart_tx,w
+   444  0799  0084               	movwf	4
+   445  079A  0800               	movf	0,w
+   446  079B  1283               	bcf	3,5	;RP0=0, select bank0
+   447  079C  1303               	bcf	3,6	;RP1=0, select bank0
+   448  079D  0099               	movwf	25	;volatile
+   449  079E                     l17:	
+   450                           ;UART_transmit.c: 95:         while(TRMT == 0);
+   451                           
+   452  079E  1683               	bsf	3,5	;RP0=1, select bank1
+   453  079F  1303               	bcf	3,6	;RP1=0, select bank1
+   454  07A0  1C98               	btfss	24,1	;volatile
+   455  07A1  2FA3               	goto	u11
+   456  07A2  2FA4               	goto	u10
+   457  07A3                     u11:	
+   458  07A3  2F9E               	goto	l17
+   459  07A4                     u10:	
+   460  07A4                     l627:	
+   461                           
+   462                           ;UART_transmit.c: 96:     }
+   463  07A4  3001               	movlw	1
+   464  07A5  07F1               	addwf	uart_tx@i,f
+   465  07A6  1803               	skipnc
+   466  07A7  0AF2               	incf	uart_tx@i+1,f
+   467  07A8  3000               	movlw	0
+   468  07A9  07F2               	addwf	uart_tx@i+1,f
+   469  07AA                     l629:	
+   470  07AA  0871               	movf	uart_tx@i,w
+   471  07AB  0773               	addwf	uart_tx@str,w
+   472  07AC  00F0               	movwf	??_uart_tx
+   473  07AD  0870               	movf	??_uart_tx,w
+   474  07AE  0084               	movwf	4
+   475  07AF  1383               	bcf	3,7	;select IRP bank0
+   476  07B0  0800               	movf	0,w
+   477  07B1  1D03               	btfss	3,2
+   478  07B2  2FB4               	goto	u21
+   479  07B3  2FB5               	goto	u20
+   480  07B4                     u21:	
+   481  07B4  2F95               	goto	l625
+   482  07B5                     u20:	
+   483  07B5                     l21:	
+   484  07B5  0008               	return
+   485  07B6                     __end_of_uart_tx:	
+   486  007E                     btemp	set	126	;btemp
+   487  007E                     wtemp0	set	126
+
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        20
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      8       8
+    BANK0            80     20      40
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    uart_tx@str	PTR unsigned char  size(1) Largest target is 20
+		 -> main@str(BANK0[20]), 
+
+
+Critical Paths under _main in COMMON
+
+    _main->_uart_tx
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                24    24      0     105
+                                              4 COMMON     4     4      0
+                                              0 BANK0     20    20      0
+                            _uart_tx
+ ---------------------------------------------------------------------------------
+ (1) _uart_tx                                              4     4      0      90
+                                              0 COMMON     4     4      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 1
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _uart_tx
+
+ Address spaces:
+Name               Size   Autos  Total    Cost      Usage
+BANK3               60      0       0       9        0.0%
+BITBANK3            60      0       0       8        0.0%
+SFR3                 0      0       0       4        0.0%
+BITSFR3              0      0       0       4        0.0%
+BANK2               60      0       0      11        0.0%
+BITBANK2            60      0       0      10        0.0%
+SFR2                 0      0       0       5        0.0%
+BITSFR2              0      0       0       5        0.0%
+BANK1               50      0       0       7        0.0%
+BITBANK1            50      0       0       6        0.0%
+SFR1                 0      0       0       2        0.0%
+BITSFR1              0      0       0       2        0.0%
+BANK0               50     14      28       5       50.0%
+BITBANK0            50      0       0       4        0.0%
+SFR0                 0      0       0       1        0.0%
+BITSFR0              0      0       0       1        0.0%
+COMMON               E      8       8       1       57.1%
+BITCOMMON            E      0       0       0        0.0%
+CODE                 0      0       0       0        0.0%
+DATA                 0      0      30      12        0.0%
+ABS                  0      0      30       3        0.0%
+NULL                 0      0       0       0        0.0%
+STACK                0      0       0       2        0.0%
+EEDATA             100      0       0       0        0.0%
+
+
+Microchip Technology PIC Macro Assembler V2.10 build 88905656 
+Symbol Table                                                                                   Wed Dec 16 17:33:52 2026
+
+                      pc 0002              __CFG_CP$OFF 0000                       l21 07B5  
+                     l17 079E                       u10 07A4                       u11 07A3  
+                     u20 07B5                       u21 07B4                       u30 07CA  
+                     u47 07E3                       fsr 0004                      l623 0792  
+                    l631 07B6                      l625 0795                      l633 07C2  
+                    l627 07A4                      l635 07D7                      l629 07AA  
+                    l637 07DD             __CFG_CPD$OFF 0000                      fsr0 0004  
+                    indf 0000             __CFG_FOSC$XT 0000             __CFG_LVP$OFF 0000  
+                   _TRMT 04C1             __CFG_WRT$OFF 0000                     _main 07B6  
+                   btemp 007E                     start 0000                    ?_main 0070  
+          __CFG_WDTE$OFF 0000                    _RCSTA 0018                    _SPBRG 0099  
+                  _TXREG 0019                    _TXSTA 0098           __CFG_BOREN$OFF 0000  
+                  pclath 000A          __end_of_uart_tx 07B6                    status 0003  
+                  wtemp0 007E          __initialization 07EE             __end_of_main 07EE  
+                 ??_main 0074           __CFG_PWRTE$OFF 0000                ??_uart_tx 0070  
+__end_of__initialization 07FC           __pcstackCOMMON 0070             __pidataBANK0 077D  
+             __pmaintext 07B6                  __ptext1 0791                  _uart_tx 0791  
+                main@str 0034     end_of_initialization 07FC      start_initialization 07EE  
+             init_fetch0 076A              __pdataBANK0 0020                ___latbits 0002  
+          __pcstackBANK0 0034                 ?_uart_tx 0070               uart_tx@str 0073  
+       __size_of_uart_tx 0025            __size_of_main 0038                 main@F773 0020  
+               init_ram0 076E                 uart_tx@i 0071  
