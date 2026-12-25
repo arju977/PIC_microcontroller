@@ -1,0 +1,47 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F876A ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v2.50\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v2.50\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v2.50\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"17 C:\Users\HP\OneDrive\Desktop\QIS\MPLAB-PIC\Timer_interrupt.X\Timer_interrupt.c
+[v _timer_isr timer_isr `II(v  1 e 1 0 ]
+"32
+[v _main main `(v  1 e 1 0 ]
+"59 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC16Fxxx_DFP/1.4.149/xc8\pic\include\proc\pic16f876a.h
+[v _TMR0 TMR0 `VEuc  1 e 1 @1 ]
+"216
+[v _PORTB PORTB `VEuc  1 e 1 @6 ]
+"278
+[v _PORTC PORTC `VEuc  1 e 1 @7 ]
+"1155
+[v _OPTION_REG OPTION_REG `VEuc  1 e 1 @129 ]
+"1275
+[v _TRISB TRISB `VEuc  1 e 1 @134 ]
+"1337
+[v _TRISC TRISC `VEuc  1 e 1 @135 ]
+"2348
+[v _GIE GIE `VEb  1 e 0 @95 ]
+"2606
+[v _TMR0IE TMR0IE `VEb  1 e 0 @93 ]
+"2609
+[v _TMR0IF TMR0IF `VEb  1 e 0 @90 ]
+"15 C:\Users\HP\OneDrive\Desktop\QIS\MPLAB-PIC\Timer_interrupt.X\Timer_interrupt.c
+[v _count count `VEui  1 e 2 0 ]
+"32
+[v _main main `(v  1 e 1 0 ]
+{
+"56
+} 0
+"17
+[v _timer_isr timer_isr `II(v  1 e 1 0 ]
+{
+"30
+} 0
