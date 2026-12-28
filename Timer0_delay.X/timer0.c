@@ -30,7 +30,7 @@ void main(void)
 
 void delay()
 {
-    TMR0 = 0;
-    while(TMR0IF == 0);
+    TMR0 = 0;                   // making initial value of TMRO = 0
+    while(TMR0IF == 0);         // waiting condition flag bit 
     TMR0IF = 0;
 }

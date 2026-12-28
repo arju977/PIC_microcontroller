@@ -12,40 +12,41 @@
 #include <xc.h>
 
 #define _XTAL_FREQ 4000000
-volatile unsigned int count=0;
+
+volatile unsigned int count = 0;
 
 void __interrupt() timer_isr(void)
 {
-    if(TMR0IF == 1)
+    if(TMR0IF == 1)         // checking for the overflow
     {
         count++;
-        if(count == 1000)
+        if(count == 1000)       // to check for vout 1000 
         {
             PORTC =~ PORTC;
-            count=0;
+            count = 0;
         }
-        TMR0 = 5;
+        TMR0 = 5;              
         TMR0IF = 0;
     }
 }
 
 void main(void) {
     
-    TRISB = 0X00;
-    TRISC = 0X00;
+    TRISB = 0X00;           // set PORTB as output
+    TRISC = 0X00;           // set PORTC as output
     
     PORTC = 0x00;
     PORTB = 0x00;
     
-    OPTION_REG = 0X81;
+    OPTION_REG = 0X81;         // for timer0
     
-    TMR0 = 5;
-    TMR0IF = 0;
+    TMR0 = 5;                   // set the initial value of the TMR0 as 5
+    TMR0IF = 0;                 // to make overflow
     
-    TMR0IE = 1;
+    TMR0IE = 1;                 // to enable timer interrupt 
     GIE = 1;
     
-    while(1)
+    while(1) 
     {
         PORTB = 0XFF;
         __delay_ms(1000);

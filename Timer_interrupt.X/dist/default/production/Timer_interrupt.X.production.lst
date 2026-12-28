@@ -1,7 +1,7 @@
 
 
 Microchip MPLAB XC8 Assembler V2.50 build 20240725155939 
-                                                                                               Fri Dec 25 10:39:14 2026
+                                                                                               Mon Dec 28 16:00:30 2026
 
 Microchip MPLAB XC8 C Compiler v2.50 (Free license) build 20240725155939 Og1 
      1                           	processor	16F876A
@@ -600,7 +600,7 @@ DATA                 0      0       7      0.0%
 
 
 Microchip Technology PIC Macro Assembler V2.50 build 20240725155939 
-Symbol Table                                                                                   Fri Dec 25 10:39:14 2026
+Symbol Table                                                                                   Mon Dec 28 16:00:30 2026
 
                      u37 0032                       u47 0042                      l601 0025  
                     l611 0039                      l603 0026                      l605 0027  

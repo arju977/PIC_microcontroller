@@ -14,8 +14,9 @@
 
 void __interrupt () isr(void)
 {
-    INTF=0;
-    GIE=0;
+    INTF = 0;
+    GIE = 0;
+    
     for(int i=0;i<5;i++)
     {
         for(int j=0;j<8;j++)
@@ -30,7 +31,7 @@ void __interrupt () isr(void)
         }
         PORTC=0X00;
     }
-    GIE=1;
+    GIE = 1;
 }
 
 void main(void) {
@@ -41,8 +42,8 @@ void main(void) {
     PORTC = 0X00;
     PORTB = 0x00;
     
-    GIE=1;
-    INTE=1;
+    GIE = 1;
+    INTE = 1;
     
     while(1)
     {
