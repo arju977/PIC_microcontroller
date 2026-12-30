@@ -11,6 +11,10 @@
 
 #include <xc.h>
 #define _XTAL_FREQ      4000000
+
+#if 0
+// delay using timer 0
+
 void delay();
 
 void main(void)
@@ -34,3 +38,34 @@ void delay()
     while(TMR0IF == 0);         // waiting condition flag bit 
     TMR0IF = 0;
 }
+
+#endif
+
+#if 1
+// ALTERNATE BLINKING USING TIMER DELAY
+
+void delay()
+{
+    TMR0 = 0; 
+    while(TMR0IF == 0);
+    TMR0IF = 0;
+}
+
+void main()
+{
+    TRISC = 0X00;
+    
+    PORTC = 0X00;       
+    
+    OPTION_REG = 0X87;
+    
+    while(1)
+    {
+        PORTC =0XFF;
+        delay();
+        PORTC = 0X00;
+        delay();
+    }
+    
+}
+#endif

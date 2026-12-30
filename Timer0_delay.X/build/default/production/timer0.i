@@ -1576,28 +1576,28 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 27 "C:\\Program Files (x86)\\Microchip\\xc8\\v2.10\\pic\\include\\xc.h" 2 3
 # 12 "timer0.c" 2
-
-
-void delay();
-
-void main(void)
-{
-    TRISB = 0X00;
-    OPTION_REG = 0X81;
-
-    while(1)
-    {
-        PORTB = 0XFF;
-        delay();
-        PORTB = 0X00;
-        delay();
-    }
-    return;
-}
-
+# 47 "timer0.c"
 void delay()
 {
     TMR0 = 0;
     while(TMR0IF == 0);
     TMR0IF = 0;
+}
+
+void main()
+{
+    TRISC = 0X00;
+
+    PORTC = 0X00;
+
+    OPTION_REG = 0X87;
+
+    while(1)
+    {
+        PORTC =0XFF;
+        delay();
+        PORTC = 0X00;
+        delay();
+    }
+
 }

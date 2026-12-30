@@ -19,12 +19,7 @@ void delay()
 }
 
 void main(void) {
-    void delay()
-{
-    TMR2 = 0;
-    while(TMR2IF == 0);
-    TMR2IF = 0;
-}
+    
     TRISB = 0X00;
     T2CON = 0X0D;
     

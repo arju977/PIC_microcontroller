@@ -1,7 +1,7 @@
 
 
 Microchip MPLAB XC8 Assembler V2.10 build 88905656 
-                                                                                               Fri Dec 25 10:07:27 2026
+                                                                                               Wed Dec 30 17:29:39 2026
 
 Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1 
      1                           	processor	16F876A
@@ -167,11 +167,11 @@ Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1
    153  010F                     	;# 
    154  018C                     	;# 
    155  018D                     	;# 
-   156  0001                     _TMR0	set	1
-   157  0006                     _PORTB	set	6
+   156  0007                     _PORTC	set	7
+   157  0001                     _TMR0	set	1
    158  005A                     _TMR0IF	set	90
    159  0081                     _OPTION_REG	set	129
-   160  0086                     _TRISB	set	134
+   160  0087                     _TRISC	set	135
    161                           
    162                           ; #config settings
    163  0000                     
@@ -183,7 +183,7 @@ Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1
    169                           
    170  07FC                     __end_of__initialization:	
    171  07FC  0183               	clrf	3
-   172  07FD  120A  118A  2FE2   	ljmp	_main	;jump to C main() function
+   172  07FD  120A  118A  2FDD   	ljmp	_main	;jump to C main() function
    173                           
    174                           	psect	cstackCOMMON
    175  0000                     __pcstackCOMMON:	
@@ -199,14 +199,14 @@ Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1
    185                           
    186                           
    187                           	psect	maintext
-   188  07E2                     __pmaintext:	
+   188  07DD                     __pmaintext:	
    189                           ; 1 bytes @ 0x0
    190 ;;
    191 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
    192 ;;
    193 ;; *************** function _main *****************
    194 ;; Defined at:
-   195 ;;		line 16 in file "timer0.c"
+   195 ;;		line 54 in file "timer0.c"
    196 ;; Parameters:    Size  Location     Type
    197 ;;		None
    198 ;; Auto vars:     Size  Location     Type
@@ -235,106 +235,113 @@ Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1
    221                           
    222                           
    223                           ;psect for function _main
-   224  07E2                     _main:	
-   225  07E2                     l620:	
+   224  07DD                     _main:	
+   225  07DD                     l618:	
    226                           ;incstack = 0
    227                           ; Regs used in _main: [wreg+status,2+status,0+pclath+cstack]
    228                           
    229                           
-   230                           ;timer0.c: 18:     TRISB = 0X00;
-   231  07E2  1683               	bsf	3,5	;RP0=1, select bank1
-   232  07E3  1303               	bcf	3,6	;RP1=0, select bank1
-   233  07E4  0186               	clrf	6	;volatile
-   234  07E5                     l622:	
-   235                           
-   236                           ;timer0.c: 19:     OPTION_REG = 0X81;
-   237  07E5  3081               	movlw	129
-   238  07E6  0081               	movwf	1	;volatile
-   239  07E7                     l624:	
+   230                           ;timer0.c: 56:     TRISC = 0X00;
+   231  07DD  1683               	bsf	3,5	;RP0=1, select bank1
+   232  07DE  1303               	bcf	3,6	;RP1=0, select bank1
+   233  07DF  0187               	clrf	7	;volatile
+   234                           
+   235                           ;timer0.c: 58:     PORTC = 0X00;
+   236  07E0  1283               	bcf	3,5	;RP0=0, select bank0
+   237  07E1  1303               	bcf	3,6	;RP1=0, select bank0
+   238  07E2  0187               	clrf	7	;volatile
+   239  07E3                     l620:	
    240                           
-   241                           ;timer0.c: 22:     {;timer0.c: 23:         PORTB = 0XFF;
-   242  07E7  30FF               	movlw	255
-   243  07E8  1283               	bcf	3,5	;RP0=0, select bank0
-   244  07E9  1303               	bcf	3,6	;RP1=0, select bank0
-   245  07EA  0086               	movwf	6	;volatile
-   246  07EB                     l626:	
+   241                           ;timer0.c: 60:     OPTION_REG = 0X87;
+   242  07E3  3087               	movlw	135
+   243  07E4  1683               	bsf	3,5	;RP0=1, select bank1
+   244  07E5  1303               	bcf	3,6	;RP1=0, select bank1
+   245  07E6  0081               	movwf	1	;volatile
+   246  07E7                     l622:	
    247                           
-   248                           ;timer0.c: 24:         delay();
-   249  07EB  120A  118A  27D9  120A  118A  	fcall	_delay
-   250  07F0                     l628:	
-   251                           
-   252                           ;timer0.c: 25:         PORTB = 0X00;
-   253  07F0  1283               	bcf	3,5	;RP0=0, select bank0
-   254  07F1  1303               	bcf	3,6	;RP1=0, select bank0
-   255  07F2  0186               	clrf	6	;volatile
-   256                           
-   257                           ;timer0.c: 26:         delay();
-   258  07F3  120A  118A  27D9  120A  118A  	fcall	_delay
-   259  07F8  2FE7               	goto	l624
-   260  07F9  120A  118A  2800   	ljmp	start
-   261  07FC                     __end_of_main:	
-   262                           
-   263                           	psect	text1
-   264  07D9                     __ptext1:	
-   265 ;; *************** function _delay *****************
-   266 ;; Defined at:
-   267 ;;		line 31 in file "timer0.c"
-   268 ;; Parameters:    Size  Location     Type
-   269 ;;		None
-   270 ;; Auto vars:     Size  Location     Type
-   271 ;;		None
-   272 ;; Return value:  Size  Location     Type
-   273 ;;                  1    wreg      void 
-   274 ;; Registers used:
-   275 ;;		status,2
-   276 ;; Tracked objects:
-   277 ;;		On entry : 0/0
-   278 ;;		On exit  : 0/0
-   279 ;;		Unchanged: 0/0
-   280 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
-   281 ;;      Params:         0       0       0       0       0
-   282 ;;      Locals:         0       0       0       0       0
-   283 ;;      Temps:          0       0       0       0       0
-   284 ;;      Totals:         0       0       0       0       0
-   285 ;;Total ram usage:        0 bytes
-   286 ;; Hardware stack levels used:    1
-   287 ;; This function calls:
-   288 ;;		Nothing
-   289 ;; This function is called by:
-   290 ;;		_main
-   291 ;; This function uses a non-reentrant model
-   292 ;;
-   293                           
-   294                           
-   295                           ;psect for function _delay
-   296  07D9                     _delay:	
-   297  07D9                     l618:	
-   298                           ;incstack = 0
-   299                           ; Regs used in _delay: [status,2]
+   248                           ;timer0.c: 63:     {;timer0.c: 64:         PORTC =0XFF;
+   249  07E7  30FF               	movlw	255
+   250  07E8  1283               	bcf	3,5	;RP0=0, select bank0
+   251  07E9  1303               	bcf	3,6	;RP1=0, select bank0
+   252  07EA  0087               	movwf	7	;volatile
+   253  07EB                     l624:	
+   254                           
+   255                           ;timer0.c: 65:         delay();
+   256  07EB  120A  118A  27D4  120A  118A  	fcall	_delay
+   257  07F0                     l626:	
+   258                           
+   259                           ;timer0.c: 66:         PORTC = 0X00;
+   260  07F0  1283               	bcf	3,5	;RP0=0, select bank0
+   261  07F1  1303               	bcf	3,6	;RP1=0, select bank0
+   262  07F2  0187               	clrf	7	;volatile
+   263                           
+   264                           ;timer0.c: 67:         delay();
+   265  07F3  120A  118A  27D4  120A  118A  	fcall	_delay
+   266  07F8  2FE7               	goto	l622
+   267  07F9  120A  118A  2800   	ljmp	start
+   268  07FC                     __end_of_main:	
+   269                           
+   270                           	psect	text1
+   271  07D4                     __ptext1:	
+   272 ;; *************** function _delay *****************
+   273 ;; Defined at:
+   274 ;;		line 47 in file "timer0.c"
+   275 ;; Parameters:    Size  Location     Type
+   276 ;;		None
+   277 ;; Auto vars:     Size  Location     Type
+   278 ;;		None
+   279 ;; Return value:  Size  Location     Type
+   280 ;;                  1    wreg      void 
+   281 ;; Registers used:
+   282 ;;		status,2
+   283 ;; Tracked objects:
+   284 ;;		On entry : 0/0
+   285 ;;		On exit  : 0/0
+   286 ;;		Unchanged: 0/0
+   287 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   288 ;;      Params:         0       0       0       0       0
+   289 ;;      Locals:         0       0       0       0       0
+   290 ;;      Temps:          0       0       0       0       0
+   291 ;;      Totals:         0       0       0       0       0
+   292 ;;Total ram usage:        0 bytes
+   293 ;; Hardware stack levels used:    1
+   294 ;; This function calls:
+   295 ;;		Nothing
+   296 ;; This function is called by:
+   297 ;;		_main
+   298 ;; This function uses a non-reentrant model
+   299 ;;
    300                           
    301                           
-   302                           ;timer0.c: 33:     TMR0 = 0;
-   303  07D9  1283               	bcf	3,5	;RP0=0, select bank0
-   304  07DA  1303               	bcf	3,6	;RP1=0, select bank0
-   305  07DB  0181               	clrf	1	;volatile
-   306  07DC                     l23:	
-   307                           ;timer0.c: 34:     while(TMR0IF == 0);
+   302                           ;psect for function _delay
+   303  07D4                     _delay:	
+   304  07D4                     l616:	
+   305                           ;incstack = 0
+   306                           ; Regs used in _delay: [status,2]
+   307                           
    308                           
-   309  07DC  1D0B               	btfss	11,2	;volatile
-   310  07DD  2FDF               	goto	u11
-   311  07DE  2FE0               	goto	u10
-   312  07DF                     u11:	
-   313  07DF  2FDC               	goto	l23
-   314  07E0                     u10:	
-   315  07E0                     l25:	
-   316                           
-   317                           ;timer0.c: 35:     TMR0IF = 0;
-   318  07E0  110B               	bcf	11,2	;volatile
-   319  07E1                     l26:	
-   320  07E1  0008               	return
-   321  07E2                     __end_of_delay:	
-   322  007E                     btemp	set	126	;btemp
-   323  007E                     wtemp0	set	126
+   309                           ;timer0.c: 49:     TMR0 = 0;
+   310  07D4  1283               	bcf	3,5	;RP0=0, select bank0
+   311  07D5  1303               	bcf	3,6	;RP1=0, select bank0
+   312  07D6  0181               	clrf	1	;volatile
+   313  07D7                     l13:	
+   314                           ;timer0.c: 50:     while(TMR0IF == 0);
+   315                           
+   316  07D7  1D0B               	btfss	11,2	;volatile
+   317  07D8  2FDA               	goto	u11
+   318  07D9  2FDB               	goto	u10
+   319  07DA                     u11:	
+   320  07DA  2FD7               	goto	l13
+   321  07DB                     u10:	
+   322  07DB                     l15:	
+   323                           
+   324                           ;timer0.c: 51:     TMR0IF = 0;
+   325  07DB  110B               	bcf	11,2	;volatile
+   326  07DC                     l16:	
+   327  07DC  0008               	return
+   328  07DD                     __end_of_delay:	
+   329  007E                     btemp	set	126	;btemp
+   330  007E                     wtemp0	set	126
 
 
 Data Sizes:
@@ -424,21 +431,21 @@ DATA                 0      0       0      12        0.0%
 
 
 Microchip Technology PIC Macro Assembler V2.10 build 88905656 
-Symbol Table                                                                                   Fri Dec 25 10:07:27 2026
+Symbol Table                                                                                   Wed Dec 30 17:29:39 2026
 
-            __CFG_CP$OFF 0000                       l23 07DC                       l25 07E0  
-                     l26 07E1                       u10 07E0                       u11 07DF  
-                    l620 07E2                      l622 07E5                      l624 07E7  
-                    l618 07D9                      l626 07EB                      l628 07F0  
+            __CFG_CP$OFF 0000                       l13 07D7                       l15 07DB  
+                     l16 07DC                       u10 07DB                       u11 07DA  
+                    l620 07E3                      l622 07E7                      l616 07D4  
+                    l624 07EB                      l626 07F0                      l618 07DD  
            __CFG_CPD$OFF 0000             __CFG_FOSC$XT 0000             __CFG_LVP$OFF 0000  
-                   _TMR0 0001             __CFG_WRT$OFF 0000                     _main 07E2  
+                   _TMR0 0001             __CFG_WRT$OFF 0000                     _main 07DD  
                    btemp 007E                     start 0000                    ?_main 0000  
-          __CFG_WDTE$OFF 0000                    _PORTB 0006                    _TRISB 0086  
-                  _delay 07D9           __CFG_BOREN$OFF 0000                    status 0003  
+          __CFG_WDTE$OFF 0000                    _PORTC 0007                    _TRISC 0087  
+                  _delay 07D4           __CFG_BOREN$OFF 0000                    status 0003  
                   wtemp0 007E          __initialization 07FC             __end_of_main 07FC  
                  ??_main 0000                   ?_delay 0000                   _TMR0IF 005A  
          __CFG_PWRTE$OFF 0000  __end_of__initialization 07FC           __pcstackCOMMON 0000  
-          __end_of_delay 07E2                  ??_delay 0000               __pmaintext 07E2  
-                __ptext1 07D9     end_of_initialization 07FC      start_initialization 07FC  
-              ___latbits 0002           __size_of_delay 0009            __size_of_main 001A  
+          __end_of_delay 07DD                  ??_delay 0000               __pmaintext 07DD  
+                __ptext1 07D4     end_of_initialization 07FC      start_initialization 07FC  
+              ___latbits 0002           __size_of_delay 0009            __size_of_main 001F  
              _OPTION_REG 0081  

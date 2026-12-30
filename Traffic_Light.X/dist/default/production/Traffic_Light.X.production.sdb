@@ -1,0 +1,43 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F876A ]
+[d frameptr 0 ]
+"10 C:\Program Files (x86)\Microchip\xc8\v2.10\pic\sources\c90\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files (x86)\Microchip\xc8\v2.10\pic\sources\c90\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files (x86)\Microchip\xc8\v2.10\pic\sources\c90\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"20 C:\Users\HP\OneDrive\Desktop\QIS\MPLAB-PIC\Traffic_Light.X\taffic_light.c
+[v _timer_isr timer_isr `II(v  1 e 1 0 ]
+"32
+[v _main main `(v  1 e 1 0 ]
+"59 C:\Program Files (x86)\Microchip\xc8\v2.10\pic\include\pic16f876a.h
+[v _TMR0 TMR0 `VEuc  1 e 1 @1 ]
+"216
+[v _PORTB PORTB `VEuc  1 e 1 @6 ]
+"1155
+[v _OPTION_REG OPTION_REG `VEuc  1 e 1 @129 ]
+"1275
+[v _TRISB TRISB `VEuc  1 e 1 @134 ]
+"2344
+[v _GIE GIE `VEb  1 e 0 @95 ]
+"2602
+[v _TMR0IE TMR0IE `VEb  1 e 0 @93 ]
+"2605
+[v _TMR0IF TMR0IF `VEb  1 e 0 @90 ]
+"18 C:\Users\HP\OneDrive\Desktop\QIS\MPLAB-PIC\Traffic_Light.X\taffic_light.c
+[v _count count `VEui  1 e 2 0 ]
+"32
+[v _main main `(v  1 e 1 0 ]
+{
+"57
+} 0
+"20
+[v _timer_isr timer_isr `II(v  1 e 1 0 ]
+{
+"30
+} 0
