@@ -242,47 +242,47 @@ Version 4.0 HI-TECH Software Intermediate Code
 "20
 [; ;ADC.c: 20:     RA0 = 0;
 [e = _RA0 -> -> 0 `i `b ]
-"22
-[; ;ADC.c: 22:     ADCON0 = 0X41;
+"24
+[; ;ADC.c: 24:     ADCON0 = 0X41;
 [e = _ADCON0 -> -> 65 `i `uc ]
-"23
-[; ;ADC.c: 23:     ADCON1 = 0XC0;
-[e = _ADCON1 -> -> 192 `i `uc ]
 "25
-[; ;ADC.c: 25:     while(1)
-[e :U 89 ]
-"26
-[; ;ADC.c: 26:     {
-{
+[; ;ADC.c: 25:     ADCON1 = 0XC0;
+[e = _ADCON1 -> -> 192 `i `uc ]
 "27
-[; ;ADC.c: 27:         GO_nDONE = 1;
-[e = _GO_nDONE -> -> 1 `i `b ]
+[; ;ADC.c: 27:     while(1)
+[e :U 89 ]
 "28
-[; ;ADC.c: 28:         while(GO_nDONE == 1);
+[; ;ADC.c: 28:     {
+{
+"29
+[; ;ADC.c: 29:         GO_nDONE = 1;
+[e = _GO_nDONE -> -> 1 `i `b ]
+"30
+[; ;ADC.c: 30:         while(GO_nDONE == 1);
 [e $U 91  ]
 [e :U 92 ]
 [e :U 91 ]
 [e $ == -> _GO_nDONE `i -> 1 `i 92  ]
 [e :U 93 ]
-"29
-[; ;ADC.c: 29:         PORTC = ADRESH;
-[e = _PORTC _ADRESH ]
-"30
-[; ;ADC.c: 30:         PORTB = ADRESL;
-[e = _PORTB _ADRESL ]
 "31
-[; ;ADC.c: 31:         _delay((unsigned long)((1000)*(4000000/4000.0)));
-[e ( __delay (1 -> * -> -> 1000 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+[; ;ADC.c: 31:         PORTC = ADRESH;
+[e = _PORTC _ADRESH ]
 "32
-[; ;ADC.c: 32:     }
+[; ;ADC.c: 32:         PORTB = ADRESL;
+[e = _PORTB _ADRESL ]
+"33
+[; ;ADC.c: 33:         _delay((unsigned long)((1000)*(4000000/4000.0)));
+[e ( __delay (1 -> * -> -> 1000 `i `d / -> -> 4000000 `l `d .4000.0 `ul ]
+"34
+[; ;ADC.c: 34:     }
 }
 [e :U 88 ]
 [e $U 89  ]
 [e :U 90 ]
-"34
-[; ;ADC.c: 34:     return;
+"36
+[; ;ADC.c: 36:     return;
 [e $UE 87  ]
-"35
-[; ;ADC.c: 35: }
+"37
+[; ;ADC.c: 37: }
 [e :UE 87 ]
 }

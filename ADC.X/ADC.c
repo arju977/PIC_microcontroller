@@ -19,6 +19,8 @@ void main(void)
     TRISC = 0X00;
     RA0 = 0;
     
+    // ADCS0 TO 2 = 101 (fosc/16)
+    
     ADCON0 = 0X41;
     ADCON1 = 0XC0;
     

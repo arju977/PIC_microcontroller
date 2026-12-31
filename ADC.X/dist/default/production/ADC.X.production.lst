@@ -1,7 +1,7 @@
 
 
 Microchip MPLAB XC8 Assembler V2.10 build 88905656 
-                                                                                               Thu Dec 31 17:04:18 2026
+                                                                                               Thu Dec 31 17:34:06 2026
 
 Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1 
      1                           	processor	16F876A
@@ -260,24 +260,24 @@ Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1
    246  07D5  1005               	bcf	5,0	;volatile
    247  07D6                     l633:	
    248                           
-   249                           ;ADC.c: 22:     ADCON0 = 0X41;
+   249                           ;ADC.c: 24:     ADCON0 = 0X41;
    250  07D6  3041               	movlw	65
    251  07D7  009F               	movwf	31	;volatile
    252  07D8                     l635:	
    253                           
-   254                           ;ADC.c: 23:     ADCON1 = 0XC0;
+   254                           ;ADC.c: 25:     ADCON1 = 0XC0;
    255  07D8  30C0               	movlw	192
    256  07D9  1683               	bsf	3,5	;RP0=1, select bank1
    257  07DA  1303               	bcf	3,6	;RP1=0, select bank1
    258  07DB  009F               	movwf	31	;volatile
    259  07DC                     l637:	
    260                           
-   261                           ;ADC.c: 26:     {;ADC.c: 27:         GO_nDONE = 1;
+   261                           ;ADC.c: 28:     {;ADC.c: 29:         GO_nDONE = 1;
    262  07DC  1283               	bcf	3,5	;RP0=0, select bank0
    263  07DD  1303               	bcf	3,6	;RP1=0, select bank0
    264  07DE  151F               	bsf	31,2	;volatile
    265  07DF                     l30:	
-   266                           ;ADC.c: 28:         while(GO_nDONE == 1);
+   266                           ;ADC.c: 30:         while(GO_nDONE == 1);
    267                           
    268  07DF  191F               	btfsc	31,2	;volatile
    269  07E0  2FE2               	goto	u11
@@ -287,11 +287,11 @@ Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1
    273  07E3                     u10:	
    274  07E3                     l639:	
    275                           
-   276                           ;ADC.c: 29:         PORTC = ADRESH;
+   276                           ;ADC.c: 31:         PORTC = ADRESH;
    277  07E3  081E               	movf	30,w	;volatile
    278  07E4  0087               	movwf	7	;volatile
    279                           
-   280                           ;ADC.c: 30:         PORTB = ADRESL;
+   280                           ;ADC.c: 32:         PORTB = ADRESL;
    281  07E5  1683               	bsf	3,5	;RP0=1, select bank1
    282  07E6  1303               	bcf	3,6	;RP1=0, select bank1
    283  07E7  081E               	movf	30,w	;volatile
@@ -299,7 +299,7 @@ Microchip MPLAB XC8 C Compiler v2.10 (Free license) build 20190730164152 Og1
    285  07E9  1303               	bcf	3,6	;RP1=0, select bank0
    286  07EA  0086               	movwf	6	;volatile
    287                           
-   288                           ;ADC.c: 31:         _delay((unsigned long)((1000)*(4000000/4000.0)));
+   288                           ;ADC.c: 33:         _delay((unsigned long)((1000)*(4000000/4000.0)));
    289  07EB  3006               	movlw	6
    290  07EC  00F2               	movwf	??_main+2
    291  07ED  3013               	movlw	19
@@ -405,7 +405,7 @@ DATA                 0      0       0      12        0.0%
 
 
 Microchip Technology PIC Macro Assembler V2.10 build 88905656 
-Symbol Table                                                                                   Thu Dec 31 17:04:18 2026
+Symbol Table                                                                                   Thu Dec 31 17:34:06 2026
 
             __CFG_CP$OFF 0000                       l30 07DF                       u10 07E3  
                      u11 07E2                       u27 07F1                      l631 07D3  

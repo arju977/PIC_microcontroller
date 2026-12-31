@@ -1586,6 +1586,8 @@ void main(void)
     TRISC = 0X00;
     RA0 = 0;
 
+
+
     ADCON0 = 0X41;
     ADCON1 = 0XC0;
 
